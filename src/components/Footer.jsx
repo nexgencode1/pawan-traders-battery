@@ -116,7 +116,7 @@ export default function Footer({ onOpenEnquiry }) {
                 color: "#CBD5E1",
               }}
             >
-              <strong>PAWAN TRADERS</strong> is Prayagraj &amp; Kaushambi&apos;s leading multi-brand battery, inverter, lithium storage &amp; rooftop solar superstore since 2008.
+              <strong>PAWAN TRADERS</strong> (Pavan Battery Service) is Prayagraj &amp; Kaushambi&apos;s leading multi-brand battery, inverter, lithium storage &amp; rooftop solar superstore since 2008.
             </p>
 
             <div style={{ display: "flex", flexDirection: "column", gap: "8px", fontSize: "0.85rem", color: "#94A3B8" }}>

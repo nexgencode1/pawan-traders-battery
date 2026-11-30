@@ -2,7 +2,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { INITIAL_DATA, buildProductWhatsAppUrl } from "@/data/pawanData";
 import { getProductById } from "@/lib/dataStore";
-import { getCanonicalUrl } from "@/lib/siteConfig";
+import { getSiteUrl, getCanonicalUrl } from "@/lib/siteConfig";
 
 export async function generateMetadata({ params }) {
   const { id } = await params;
@@ -22,6 +22,10 @@ export async function generateMetadata({ params }) {
     : [];
 
   const autoKeywords = [
+    `Pavan Battery Service`,
+    `Pavan Battery Service Prayagraj`,
+    `Pavan Battery Service Puramufti`,
+    `Pawan Battery Service`,
     `${product.name} price Prayagraj`,
     `${brandName} ${categoryName} dealer Allahabad`,
     `Buy ${brandName} ${product.capacityAh || ""} Prayagraj`,
@@ -43,7 +47,7 @@ export async function generateMetadata({ params }) {
 
   const metaDesc =
     product.seoDescription ||
-    `Buy ${product.name} (${product.capacityAh || ""}, ${product.voltage || ""}) with ${product.warranty || "official warranty"} at Pawan Traders. ${product.shortDescription || ""} Authorized ${brandName} dealer in Puramufti Prayagraj & Charwa Kaushambi. Express same-day delivery across Prayagraj, Soraon, Phaphamau, Naini, Kunda & Kaushambi. Best wholesale price with old battery exchange. Call 9935618513.`;
+    `Buy ${product.name} (${product.capacityAh || ""}, ${product.voltage || ""}) with ${product.warranty || "official warranty"} at Pawan Traders (Pavan Battery Service). ${product.shortDescription || ""} Authorized ${brandName} dealer in Puramufti Prayagraj & Charwa Kaushambi. Express same-day delivery across Prayagraj, Soraon, Phaphamau, Naini, Kunda & Kaushambi. Best wholesale price with old battery exchange. Call 9935618513.`;
 
   return {
     title: `${product.name} | ${brandName} ${categoryName} | Best Price Prayagraj Allahabad | Pawan Traders`,
@@ -94,14 +98,14 @@ export default async function ProductDetailPage({ params }) {
             "@context": "https://schema.org",
             "@type": "Product",
             "name": product.name,
-            "image": [`https://www.pawantraders.in${product.image || "/assets/images/categories/automotive.svg"}`],
+            "image": [`${getSiteUrl()}${product.image || "/assets/images/categories/automotive.svg"}`],
             "description": product.seoDescription || product.shortDescription || product.name,
             "sku": product.model || product.id || String(product._id || ""),
             "mpn": product.model || product.id || String(product._id || ""),
             "brand": { "@type": "Brand", "name": brand ? brand.name : "Pawan Traders" },
             "offers": {
               "@type": "Offer",
-              "url": `https://www.pawantraders.in/products/${product.id || product._id || id}`,
+              "url": getCanonicalUrl(`/products/${product.id || product._id || id}`),
               "priceCurrency": "INR",
               "price": parsedPrice,
               "priceValidUntil": "2026-12-31",
@@ -155,9 +159,9 @@ export default async function ProductDetailPage({ params }) {
             "breadcrumb": {
               "@type": "BreadcrumbList",
               "itemListElement": [
-                { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://www.pawantraders.in/" },
-                { "@type": "ListItem", "position": 2, "name": "Products", "item": "https://www.pawantraders.in/products" },
-                { "@type": "ListItem", "position": 3, "name": product.name, "item": `https://www.pawantraders.in/products/${product.id || product._id || id}` }
+                { "@type": "ListItem", "position": 1, "name": "Home", "item": getCanonicalUrl("/") },
+                { "@type": "ListItem", "position": 2, "name": "Products", "item": getCanonicalUrl("/products") },
+                { "@type": "ListItem", "position": 3, "name": product.name, "item": getCanonicalUrl(`/products/${product.id || product._id || id}`) }
               ]
             }
           }) }}

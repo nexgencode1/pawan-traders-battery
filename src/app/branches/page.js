@@ -1,11 +1,16 @@
 import { INITIAL_DATA } from "@/data/pawanData";
 import BranchMap from "@/components/BranchMap";
-import { getCanonicalUrl } from "@/lib/siteConfig";
+import { getSiteUrl, getCanonicalUrl } from "@/lib/siteConfig";
 
 export const metadata = {
-  title: "Our Branches | Pawan Traders Puramufti Prayagraj & Charwa Kaushambi | Battery Shop Near Me",
-  description: "Find Pawan Traders nearest battery shop: Main Branch at GT Road Puramufti, Prayagraj (212208) — 8AM-9PM, Call 9935618513. Second Branch at Charwa Town In Front of Petrol Pump, Kaushambi (212203) — 8:30AM-8:30PM, Call 9305839018. Free battery testing & same-day service.",
+  title: "Our Branches | Pavan Battery Service Puramufti Prayagraj & Charwa Kaushambi | Battery Shop Near Me",
+  description: "Find Pavan Battery Service (Pawan Traders) nearest showroom: Main Branch at GT Road Puramufti, Prayagraj (212208) — 8AM-9PM, Call 9935618513. Second Branch at Charwa Town In Front of Petrol Pump, Kaushambi (212203) — 8:30AM-8:30PM, Call 9305839018. Free battery testing & doorstep service.",
   keywords: [
+    "Pavan Battery Service",
+    "Pavan Battery Service Prayagraj",
+    "Pavan Battery Service Puramufti",
+    "Pavan Battery Service Charwa",
+    "Pawan Battery Service",
     "Battery shop Puramufti Prayagraj",
     "Battery dealer Charwa Kaushambi",
     "Pawan Traders Puramufti address",
@@ -131,9 +136,9 @@ export default function BranchesPage() {
             {
               "@type": "LocalBusiness",
               "name": "Pawan Traders - Main Branch (Puramufti Prayagraj)",
-              "url": "https://www.pawantraders.in/branches",
+              "url": getCanonicalUrl("/branches"),
               "telephone": "+919935618513",
-              "image": "https://www.pawantraders.in/assets/images/logo.png",
+              "image": `${getSiteUrl()}/assets/images/logo.png`,
               "address": {
                 "@type": "PostalAddress",
                 "streetAddress": "GT Road, Puramufti",
@@ -149,9 +154,9 @@ export default function BranchesPage() {
             {
               "@type": "LocalBusiness",
               "name": "Pawan Traders - Second Branch (Charwa Kaushambi)",
-              "url": "https://www.pawantraders.in/branches",
+              "url": getCanonicalUrl("/branches"),
               "telephone": "+919305839018",
-              "image": "https://www.pawantraders.in/assets/images/logo.png",
+              "image": `${getSiteUrl()}/assets/images/logo.png`,
               "address": {
                 "@type": "PostalAddress",
                 "streetAddress": "Charwa Town Area, In Front of Petrol Pump",
@@ -167,8 +172,8 @@ export default function BranchesPage() {
             {
               "@type": "BreadcrumbList",
               "itemListElement": [
-                { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://www.pawantraders.in/" },
-                { "@type": "ListItem", "position": 2, "name": "Our Branches", "item": "https://www.pawantraders.in/branches" }
+                { "@type": "ListItem", "position": 1, "name": "Home", "item": getCanonicalUrl("/") },
+                { "@type": "ListItem", "position": 2, "name": "Our Branches", "item": getCanonicalUrl("/branches") }
               ]
             }
           ]

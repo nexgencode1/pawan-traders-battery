@@ -8,6 +8,7 @@ import ProductCard from "@/components/ProductCard";
 import QuickEnquiryModal from "@/components/QuickEnquiryModal";
 import HeroSlider from "@/components/HeroSlider";
 import BranchMap from "@/components/BranchMap";
+import { getCanonicalUrl } from "@/lib/siteConfig";
 
 export default function HomePage() {
   const { settings, categories, brands, products, branches } = INITIAL_DATA;
@@ -872,6 +873,9 @@ export default function HomePage() {
 
         <h3>High Search Volume Local Keywords:</h3>
         <ul>
+          <li><strong>Pavan Battery Service</strong> Puramufti Prayagraj</li>
+          <li><strong>Pavan Battery Service</strong> Charwa Kaushambi</li>
+          <li><strong>Pawan Battery Service</strong> doorstep battery delivery Allahabad</li>
           <li>Battery shop in Soraon Prayagraj</li>
           <li>Phaphamau battery and inverter dealer</li>
           <li>Naini battery shop Allahabad</li>
@@ -890,6 +894,67 @@ export default function HomePage() {
           <li>Old battery exchange wholesale offer Allahabad</li>
         </ul>
       </section>
+
+      {/* SEO FAQ Schema for Google Rich Snippets */}
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify({
+            "@context": "https://schema.org",
+            "@type": "FAQPage",
+            "mainEntity": [
+              {
+                "@type": "Question",
+                "name": "What is Pavan Battery Service and where are your showrooms located?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Pavan Battery Service (Pawan Traders) is Prayagraj & Kaushambi's authorized multi-brand battery and solar distributor. We operate two physical showrooms: Main Branch at GT Road, Puramufti (Prayagraj 212208) and Branch 2 at Charwa Town in front of the Petrol Pump (Kaushambi 212203). Call 9935618513 or 9305839018."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Does Pavan Battery Service provide doorstep car and inverter battery replacement?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Yes, Pavan Battery Service provides prompt doorstep battery delivery, fitting, and jump-start services across Prayagraj, Allahabad, Puramufti, Soraon, Phaphamau, Naini, Jhunsi, and Kaushambi. Call 9935618513 for instant assistance."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Which brands are available at Pavan Battery Service Prayagraj?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "We are authorized dealers for Amaron, Exide, Luminous, Microtek, Vion Lithium (LiFePO4), Tata Green, SF Sonic, Livfast, Smarten, and UTL Solar."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "How much subsidy is available for rooftop solar under PM Surya Ghar Yojana through Pawan Traders?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Under PM Surya Ghar Muft Bijli Yojana, residential homes get direct bank subsidies: ₹30,000 for 1kW, ₹60,000 for 2kW, and up to ₹78,000 for 3kW or higher capacity. We manage end-to-end portal application, net metering, and installation."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Does Pavan Battery Service accept old scrap batteries for an exchange discount?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Yes, you can exchange your old used or dead car and inverter batteries at Pavan Battery Service to get the highest scrap rebate value against any new battery purchase."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Do you offer free battery health testing?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Yes, we provide 100% free computerized battery health testing, charging checks, and electrolyte gravity diagnostics at both our Puramufti and Charwa showrooms."
+                }
+              }
+            ]
+          })
+        }}
+      />
 
       {/* Quick Enquiry Modal */}
       <QuickEnquiryModal

@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { INITIAL_DATA } from "@/data/pawanData";
-import { getCanonicalUrl } from "@/lib/siteConfig";
+import { getSiteUrl, getCanonicalUrl } from "@/lib/siteConfig";
 
 export const metadata = {
   title: "Authorized Battery & Solar Brands | Amaron Exide Luminous Microtek Vion | Pawan Traders Prayagraj",
@@ -112,23 +112,20 @@ export default function BrandsDirectoryPage() {
           "@context": "https://schema.org",
           "@type": "ItemList",
           "name": "Authorized Brands at Pawan Traders Prayagraj",
-          "url": "https://www.pawantraders.in/brands",
-          "description": "14 authorized battery and solar brands available at Pawan Traders, Prayagraj and Kaushambi.",
-          "numberOfItems": 14,
-          "itemListElement": [
-            { "@type": "ListItem", "position": 1, "name": "AMARON", "url": "https://www.pawantraders.in/brands/amaron" },
-            { "@type": "ListItem", "position": 2, "name": "EXIDE", "url": "https://www.pawantraders.in/brands/exide" },
-            { "@type": "ListItem", "position": 3, "name": "LUMINOUS", "url": "https://www.pawantraders.in/brands/luminous" },
-            { "@type": "ListItem", "position": 4, "name": "MICROTEK", "url": "https://www.pawantraders.in/brands/microtek" },
-            { "@type": "ListItem", "position": 5, "name": "VION", "url": "https://www.pawantraders.in/brands/vion" },
-            { "@type": "ListItem", "position": 6, "name": "TATA GREEN", "url": "https://www.pawantraders.in/brands/tata-green" },
-            { "@type": "ListItem", "position": 7, "name": "UTL SOLAR", "url": "https://www.pawantraders.in/brands/utl-solar" }
-          ],
+          "url": getCanonicalUrl("/brands"),
+          "description": `${brands.length} authorized battery and solar brands available at Pawan Traders, Prayagraj and Kaushambi.`,
+          "numberOfItems": brands.length,
+          "itemListElement": brands.map((b, idx) => ({
+            "@type": "ListItem",
+            "position": idx + 1,
+            "name": b.name,
+            "url": getCanonicalUrl(`/brands/${b.slug}`)
+          })),
           "breadcrumb": {
             "@type": "BreadcrumbList",
             "itemListElement": [
-              { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://www.pawantraders.in/" },
-              { "@type": "ListItem", "position": 2, "name": "Brands", "item": "https://www.pawantraders.in/brands" }
+              { "@type": "ListItem", "position": 1, "name": "Home", "item": getCanonicalUrl("/") },
+              { "@type": "ListItem", "position": 2, "name": "Brands", "item": getCanonicalUrl("/brands") }
             ]
           }
         }) }}

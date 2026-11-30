@@ -1,12 +1,16 @@
 import Link from "next/link";
 import { INITIAL_DATA } from "@/data/pawanData";
-import { getCanonicalUrl } from "@/lib/siteConfig";
+import { getSiteUrl, getCanonicalUrl } from "@/lib/siteConfig";
 import { getTeamMembers } from "@/lib/dataStore";
 
 export const metadata = {
-  title: "About Pawan Traders | 15+ Years Battery & Solar Dealer Prayagraj | Director Mr. Pawan Kumar Kushwaha",
-  description: "Pawan Traders — Prayagraj & Kaushambi's most trusted authorized battery and solar dealer since 2008. Director Mr. Pawan Kumar Kushwaha leads two showrooms in Puramufti (Prayagraj) & Charwa (Kaushambi). Authorized for Amaron, Exide, Luminous, Microtek & Vion Lithium.",
+  title: "About Pawan Traders | Pavan Battery Service Prayagraj | Director Mr. Pawan Kumar Kushwaha",
+  description: "Pawan Traders (Pavan Battery Service) — Prayagraj & Kaushambi's most trusted authorized battery and solar dealer since 2008. Director Mr. Pawan Kumar Kushwaha leads two showrooms in Puramufti (Prayagraj) & Charwa (Kaushambi). Authorized for Amaron, Exide, Luminous, Microtek & Vion Lithium.",
   keywords: [
+    "Pavan Battery Service",
+    "Pavan Battery Service Prayagraj",
+    "Pavan Battery Service Puramufti",
+    "Pawan Battery Service",
     "About Pawan Traders Prayagraj",
     "Battery dealer Puramufti history",
     "Mr Pawan Kumar Kushwaha director",
@@ -459,7 +463,7 @@ export default async function AboutPage() {
           "@context": "https://schema.org",
           "@type": "AboutPage",
           "name": "About Pawan Traders - Battery & Solar Energy Solutions",
-          "url": "https://www.pawantraders.in/about",
+          "url": getCanonicalUrl("/about"),
           "description": "Pawan Traders — Prayagraj & Kaushambi authorized battery and solar dealer since 2008. Director Mr. Pawan Kumar Kushwaha.",
           "mainEntity": {
             "@type": "Person",
@@ -482,8 +486,8 @@ export default async function AboutPage() {
           "breadcrumb": {
             "@type": "BreadcrumbList",
             "itemListElement": [
-              { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://www.pawantraders.in/" },
-              { "@type": "ListItem", "position": 2, "name": "About Us", "item": "https://www.pawantraders.in/about" }
+              { "@type": "ListItem", "position": 1, "name": "Home", "item": getCanonicalUrl("/") },
+              { "@type": "ListItem", "position": 2, "name": "About Us", "item": getCanonicalUrl("/about") }
             ]
           }
         }) }}

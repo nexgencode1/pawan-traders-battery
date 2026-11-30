@@ -1,7 +1,7 @@
 import { INITIAL_DATA } from "@/data/pawanData";
 import SolarCalculator from "@/components/SolarCalculator";
 import ProductCard from "@/components/ProductCard";
-import { getCanonicalUrl } from "@/lib/siteConfig";
+import { getSiteUrl, getCanonicalUrl } from "@/lib/siteConfig";
 
 export const metadata = {
   title: "Solar Panel & Rooftop EPC Prayagraj | PM Surya Ghar Yojana | ₹78,000 Subsidy | Pawan Traders",
@@ -141,36 +141,69 @@ export default function SolarPage() {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify({
           "@context": "https://schema.org",
-          "@type": "Service",
-          "name": "Rooftop Solar EPC & PM Surya Ghar Installation",
-          "url": "https://www.pawantraders.in/solar",
-          "provider": {
-            "@type": "LocalBusiness",
-            "name": "Pawan Traders",
-            "telephone": "+919935618513",
-            "address": {
-              "@type": "PostalAddress",
-              "streetAddress": "GT Road, Puramufti",
-              "addressLocality": "Prayagraj",
-              "addressRegion": "Uttar Pradesh",
-              "postalCode": "212208",
-              "addressCountry": "IN"
+          "@graph": [
+            {
+              "@type": "Service",
+              "name": "Rooftop Solar EPC & PM Surya Ghar Installation Prayagraj",
+              "url": getCanonicalUrl("/solar"),
+              "provider": {
+                "@type": "LocalBusiness",
+                "name": "Pawan Traders",
+                "telephone": "+919935618513",
+                "address": {
+                  "@type": "PostalAddress",
+                  "streetAddress": "GT Road, Puramufti",
+                  "addressLocality": "Prayagraj",
+                  "addressRegion": "Uttar Pradesh",
+                  "postalCode": "212208",
+                  "addressCountry": "IN"
+                }
+              },
+              "areaServed": ["Prayagraj", "Allahabad", "Kaushambi", "Puramufti", "Charwa", "Manjhanpur"],
+              "description": "Complete turnkey rooftop solar EPC including On-Grid, Off-Grid and Hybrid systems with PM Surya Ghar Yojana subsidy assistance up to ₹78,000.",
+              "offers": {
+                "@type": "Offer",
+                "priceCurrency": "INR",
+                "description": "1kW to 10kW rooftop solar systems with up to ₹78,000 PM Surya Ghar direct bank subsidy"
+              }
+            },
+            {
+              "@type": "FAQPage",
+              "mainEntity": [
+                {
+                  "@type": "Question",
+                  "name": "How much subsidy is available for rooftop solar under PM Surya Ghar Yojana in Prayagraj?",
+                  "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "Under PM Surya Ghar Muft Bijli Yojana, residential consumers get up to ₹30,000 for 1kW, ₹60,000 for 2kW, and ₹78,000 for 3kW or higher capacity direct into their bank account."
+                  }
+                },
+                {
+                  "@type": "Question",
+                  "name": "Does Pawan Traders assist with the PM Surya Ghar government portal registration and net-metering approval?",
+                  "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "Yes, Pawan Traders provides end-to-end turnkey solar EPC services including government portal application, DISCOM net-metering approval, tier-1 solar panel installation, and direct subsidy release assistance."
+                  }
+                },
+                {
+                  "@type": "Question",
+                  "name": "Which solar inverter brands does Pawan Traders install in Prayagraj & Kaushambi?",
+                  "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "Pawan Traders installs authorized solar inverters and hybrid PCUs from Luminous, Microtek, UTL Solar, Smarten, and Vion Lithium storage systems."
+                  }
+                }
+              ]
+            },
+            {
+              "@type": "BreadcrumbList",
+              "itemListElement": [
+                { "@type": "ListItem", "position": 1, "name": "Home", "item": getCanonicalUrl("/") },
+                { "@type": "ListItem", "position": 2, "name": "Solar Solutions", "item": getCanonicalUrl("/solar") }
+              ]
             }
-          },
-          "areaServed": ["Prayagraj", "Allahabad", "Kaushambi", "Puramufti", "Charwa"],
-          "description": "Complete turnkey rooftop solar EPC including On-Grid, Off-Grid and Hybrid systems with PM Surya Ghar Yojana subsidy assistance up to ₹78,000.",
-          "offers": {
-            "@type": "Offer",
-            "priceCurrency": "INR",
-            "description": "1kW to 10kW rooftop solar systems with up to ₹78,000 PM Surya Ghar subsidy"
-          },
-          "breadcrumb": {
-            "@type": "BreadcrumbList",
-            "itemListElement": [
-              { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://www.pawantraders.in/" },
-              { "@type": "ListItem", "position": 2, "name": "Solar Solutions", "item": "https://www.pawantraders.in/solar" }
-            ]
-          }
+          ]
         }) }}
       />
     </div>

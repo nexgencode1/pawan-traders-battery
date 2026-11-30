@@ -9,7 +9,7 @@ export const getSiteUrl = () => {
     process.env.NEXT_PUBLIC_SITE_URL ||
     process.env.SITE_URL ||
     (process.env.VERCEL_URL ? `https://${process.env.VERCEL_URL}` : null) ||
-    "https://pawan-traders-next.onrender.com";
+    "https://www.pawantraderspuramufti.in";
 
   return envUrl.replace(/\/+$/, "");
 };

@@ -1,9 +1,11 @@
 import { getCanonicalUrl } from "@/lib/siteConfig";
 
 export const metadata = {
-  title: "Solar & Battery Installation Gallery | Pawan Traders Prayagraj | Real Customer Projects",
-  description: "Browse 50+ real solar rooftop and battery installation photos by Pawan Traders in Prayagraj, Allahabad & Kaushambi. See completed PM Surya Ghar solar projects, inverter setups, and showroom photos. Authorized Amaron, Exide, Luminous dealer.",
+  title: "Solar & Battery Installation Gallery | Pavan Battery Service Prayagraj",
+  description: "Browse 50+ real solar rooftop and battery installation photos by Pawan Traders & Pavan Battery Service in Prayagraj, Allahabad & Kaushambi. See completed PM Surya Ghar solar projects, inverter setups, and showroom photos.",
   keywords: [
+    "Pavan Battery Service",
+    "Pavan Battery Service Prayagraj",
     "Solar installation photos Prayagraj",
     "Battery installation gallery Allahabad",
     "PM Surya Ghar solar projects Prayagraj",
