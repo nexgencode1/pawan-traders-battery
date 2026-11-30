@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { INITIAL_DATA, buildWhatsAppUrl } from "@/data/pawanData";
+import BranchMap from "@/components/BranchMap";
 
 export default function ContactPage() {
   const { settings, branches, categories } = INITIAL_DATA;
@@ -219,6 +220,84 @@ export default function ContactPage() {
                 </button>
               </form>
             </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Branches Section Integrated into Contact Page */}
+      <section id="branches" className="section-padding" style={{ paddingTop: "40px", paddingBottom: "70px", background: "#F8FAFC", borderTop: "1px solid var(--gray-200)" }}>
+        <div className="container">
+          <div style={{ textAlign: "center", marginBottom: "40px" }}>
+            <span className="section-badge solar" style={{ margin: "0 auto 12px" }}>
+              <i className="fa-solid fa-store"></i> Direct Showrooms
+            </span>
+            <h2 style={{ fontSize: "2.2rem", fontWeight: 800, color: "#0F172A", marginBottom: "10px" }}>
+              Our Branch Locations &amp; Showrooms
+            </h2>
+            <p style={{ fontSize: "1rem", color: "#64748B", maxWidth: "650px", margin: "0 auto" }}>
+              Visit our physical battery &amp; solar stores in Puramufti (Prayagraj) and Charwa Town (Kaushambi) for fast battery health testing, exchange, inverter diagnosis, and direct purchases.
+            </p>
+          </div>
+
+          <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(320px, 1fr))", gap: "30px" }}>
+            {branches.map((b) => (
+              <div key={b.id} style={{
+                background: "#FFFFFF",
+                borderRadius: "var(--radius-xl)",
+                border: "1px solid var(--gray-200)",
+                overflow: "hidden",
+                boxShadow: "var(--shadow-md)",
+                display: "flex",
+                flexDirection: "column"
+              }}>
+                <div style={{ background: "linear-gradient(135deg, #0F2D6B, #1D4ED8)", color: "#FFFFFF", padding: "24px" }}>
+                  <span style={{
+                    display: "inline-block",
+                    background: "rgba(255,255,255,0.15)",
+                    padding: "4px 12px",
+                    borderRadius: "999px",
+                    fontSize: "0.75rem",
+                    fontWeight: 800,
+                    color: "#FDE047",
+                    marginBottom: "8px"
+                  }}>
+                    {b.isMain ? "★ MAIN HEAD BRANCH" : "★ AUTHORIZED BRANCH"}
+                  </span>
+                  <h3 style={{ fontSize: "1.35rem", fontWeight: 800, color: "#FFFFFF" }}>{b.name}</h3>
+                </div>
+
+                <div style={{ padding: "24px", display: "flex", flexDirection: "column", gap: "16px", flexGrow: 1 }}>
+                  <div>
+                    <strong style={{ display: "block", fontSize: "0.8rem", color: "#64748B", textTransform: "uppercase" }}>Address</strong>
+                    <div style={{ fontSize: "0.95rem", color: "var(--gray-800)" }}>{b.address}</div>
+                    <small style={{ color: "#64748B" }}>Landmark: {b.landmark}</small>
+                  </div>
+
+                  <div>
+                    <strong style={{ display: "block", fontSize: "0.8rem", color: "#64748B", textTransform: "uppercase" }}>Direct Calling</strong>
+                    <a href={`tel:+91${b.phone}`} style={{ color: "var(--primary)", fontWeight: 700, fontSize: "1.1rem" }}>
+                      +91 {b.phone}
+                    </a>
+                  </div>
+
+                  <div>
+                    <strong style={{ display: "block", fontSize: "0.8rem", color: "#64748B", textTransform: "uppercase" }}>Working Hours</strong>
+                    <div style={{ fontSize: "0.9rem", color: "var(--gray-700)" }}>{b.hours}</div>
+                  </div>
+
+                  <BranchMap branch={b} />
+
+                  <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "10px", marginTop: "10px" }}>
+                    <a href={`tel:+91${b.phone}`} className="btn btn-call btn-sm">
+                      <i className="fa-solid fa-phone"></i> Call Branch
+                    </a>
+                    <a href={b.mapDirectionsUrl} target="_blank" rel="noopener noreferrer" className="btn btn-outline btn-sm">
+                      <i className="fa-solid fa-diamond-turn-right"></i> Directions
+                    </a>
+                  </div>
+                </div>
+              </div>
+            ))}
           </div>
         </div>
       </section>
