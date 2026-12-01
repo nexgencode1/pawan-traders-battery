@@ -7,8 +7,6 @@ import { INITIAL_DATA } from "@/data/pawanData";
 
 export default function Header({ onOpenEnquiry }) {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
-  const [mobileProductsOpen, setMobileProductsOpen] = useState(true);
-  const [mobileContactOpen, setMobileContactOpen] = useState(true);
   const [isScrolled, setIsScrolled] = useState(false);
   const pathname = usePathname();
   const { settings } = INITIAL_DATA;
@@ -16,7 +14,8 @@ export default function Header({ onOpenEnquiry }) {
   // Running Announcement Settings
   const [showAnnouncement, setShowAnnouncement] = useState(true);
   const [announcementText, setAnnouncementText] = useState(
-    settings.announcement || "⚡ Special Festive Offer: Flat 10% Off on Solar Hybrid Inverters & Free Battery Health Checkup at both Branches! Call 9935618513"
+    settings.announcement ||
+      "⚡ Special Festive Offer: Flat 10% Off on Solar Hybrid Inverters & Free Battery Health Checkup at both Branches! Call 9935618513"
   );
 
   useEffect(() => {
@@ -55,50 +54,12 @@ export default function Header({ onOpenEnquiry }) {
 
   const isContactActive = pathname === "/contact" || pathname === "/branches";
 
-  const productSubItems = [
-    {
-      label: "Product Catalogue",
-      href: "/products",
-      desc: "Full range of batteries, inverters & solar",
-      icon: "fa-solid fa-boxes-stacked",
-      iconBg: "#EFF6FF",
-      iconColor: "#2563EB",
-    },
-    {
-      label: "Brands",
-      href: "/brands",
-      desc: "Amaron, Exide, Luminous, Microtek & more",
-      icon: "fa-solid fa-award",
-      iconBg: "#ECFDF5",
-      iconColor: "#059669",
-    },
-    {
-      label: "Solar Solutions",
-      href: "/solar",
-      desc: "Rooftop solar, subsidy & calculators",
-      icon: "fa-solid fa-sun",
-      iconBg: "#FFFBEB",
-      iconColor: "#D97706",
-    },
-  ];
-
-  const contactSubItems = [
-    {
-      label: "Contact & Helpline",
-      href: "/contact",
-      desc: "Helpline, WhatsApp & online enquiry form",
-      icon: "fa-solid fa-envelope",
-      iconBg: "#EFF6FF",
-      iconColor: "#2563EB",
-    },
-    {
-      label: "Our Branches",
-      href: "/contact#branches",
-      desc: "Puramufti & Charwa showrooms & maps",
-      icon: "fa-solid fa-store",
-      iconBg: "#FEF2F2",
-      iconColor: "#DC2626",
-    },
+  const navItems = [
+    { label: "Home", href: "/", isActive: pathname === "/", icon: "fa-solid fa-house" },
+    { label: "About Us", href: "/about", isActive: pathname === "/about", icon: "fa-solid fa-circle-info" },
+    { label: "Products", href: "/products", isActive: isProductsActive, icon: "fa-solid fa-boxes-stacked" },
+    { label: "Gallery", href: "/gallery", isActive: pathname === "/gallery", icon: "fa-solid fa-images" },
+    { label: "Contact Us", href: "/contact", isActive: isContactActive, icon: "fa-solid fa-envelope" },
   ];
 
   const handleEnquiryClick = () => {
@@ -235,125 +196,21 @@ export default function Header({ onOpenEnquiry }) {
                 Battery &amp; Solar Hub
               </div>
             </div>
-            {/* SEO and Screen Reader Text */}
             <span className="sr-only">Pawan Traders Battery &amp; Solar Hub</span>
           </Link>
 
-          {/* Desktop Nav - Refined Modern Pill Style with Smooth Hover */}
-          <nav
-            style={{
-              display: "flex",
-              alignItems: "center",
-              gap: "clamp(6px, 1vw, 14px)",
-              flexWrap: "nowrap",
-            }}
-            className="desktop-nav"
-          >
-            {/* 1. Home */}
-            <Link
-              href="/"
-              className={`nav-link-item ${pathname === "/" ? "active" : ""}`}
-            >
-              <span>Home</span>
-              {pathname === "/" && <span className="active-indicator" />}
-            </Link>
-
-            {/* 2. About Us */}
-            <Link
-              href="/about"
-              className={`nav-link-item ${pathname === "/about" ? "active" : ""}`}
-            >
-              <span>About Us</span>
-              {pathname === "/about" && <span className="active-indicator" />}
-            </Link>
-
-            {/* 3. Products (Dropdown merging Product Catalogue, Brands, Solar Solutions) */}
-            <div className="nav-dropdown">
+          {/* Desktop Nav - Clean Theme Pill Tabs (No Dropdowns) */}
+          <nav className="desktop-nav" aria-label="Main Navigation">
+            {navItems.map((item) => (
               <Link
-                href="/products"
-                className={`nav-link-item nav-dropdown-trigger ${isProductsActive ? "active" : ""}`}
+                key={item.href}
+                href={item.href}
+                className={`nav-pill-link ${item.isActive ? "active" : ""}`}
+                aria-current={item.isActive ? "page" : undefined}
               >
-                <span>Products</span>
-                <i className="fa-solid fa-chevron-down nav-chevron"></i>
-                {isProductsActive && <span className="active-indicator" />}
+                <span>{item.label}</span>
               </Link>
-
-              <div className="nav-dropdown-menu-wrapper">
-                <div className="nav-dropdown-menu">
-                  {productSubItems.map((sub) => {
-                    const isSubActive = pathname === sub.href;
-                    return (
-                      <Link
-                        key={sub.href}
-                        href={sub.href}
-                        className={`nav-sub-item ${isSubActive ? "sub-active" : ""}`}
-                      >
-                        <div
-                          className="nav-sub-icon"
-                          style={{ background: sub.iconBg, color: sub.iconColor }}
-                        >
-                          <i className={sub.icon} />
-                        </div>
-                        <div style={{ display: "flex", flexDirection: "column" }}>
-                          <span className="nav-sub-label">{sub.label}</span>
-                          <span className="nav-sub-desc">{sub.desc}</span>
-                        </div>
-                      </Link>
-                    );
-                  })}
-                </div>
-              </div>
-            </div>
-
-            {/* 4. Gallery */}
-            <Link
-              href="/gallery"
-              className={`nav-link-item ${pathname === "/gallery" ? "active" : ""}`}
-            >
-              <span>Gallery</span>
-              {pathname === "/gallery" && <span className="active-indicator" />}
-            </Link>
-
-            {/* 5. Contact Us (With Our Branches merged into it) */}
-            <div className="nav-dropdown">
-              <Link
-                href="/contact"
-                className={`nav-link-item nav-dropdown-trigger ${isContactActive ? "active" : ""}`}
-              >
-                <span>Contact Us</span>
-                <i className="fa-solid fa-chevron-down nav-chevron"></i>
-                {isContactActive && <span className="active-indicator" />}
-              </Link>
-
-              <div className="nav-dropdown-menu-wrapper">
-                <div className="nav-dropdown-menu">
-                  {contactSubItems.map((sub) => {
-                    const isSubActive =
-                      sub.href === "/contact"
-                        ? pathname === "/contact"
-                        : pathname === "/branches";
-                    return (
-                      <Link
-                        key={sub.label}
-                        href={sub.href}
-                        className={`nav-sub-item ${isSubActive ? "sub-active" : ""}`}
-                      >
-                        <div
-                          className="nav-sub-icon"
-                          style={{ background: sub.iconBg, color: sub.iconColor }}
-                        >
-                          <i className={sub.icon} />
-                        </div>
-                        <div style={{ display: "flex", flexDirection: "column" }}>
-                          <span className="nav-sub-label">{sub.label}</span>
-                          <span className="nav-sub-desc">{sub.desc}</span>
-                        </div>
-                      </Link>
-                    );
-                  })}
-                </div>
-              </div>
-            </div>
+            ))}
           </nav>
 
           {/* Header Action Buttons */}
@@ -418,126 +275,26 @@ export default function Header({ onOpenEnquiry }) {
               overflowY: "auto",
             }}
           >
-            {/* Home */}
-            <Link
-              href="/"
-              onClick={() => setMobileMenuOpen(false)}
-              className={`mobile-nav-link ${pathname === "/" ? "mobile-active" : ""}`}
-            >
-              <span style={{ display: "inline-flex", alignItems: "center", gap: "10px" }}>
-                <i className="fa-solid fa-house" style={{ color: "#2563EB" }}></i>
-                Home
-              </span>
-              <i className="fa-solid fa-chevron-right" style={{ fontSize: "0.75rem", opacity: 0.4 }}></i>
-            </Link>
-
-            {/* About Us */}
-            <Link
-              href="/about"
-              onClick={() => setMobileMenuOpen(false)}
-              className={`mobile-nav-link ${pathname === "/about" ? "mobile-active" : ""}`}
-            >
-              <span style={{ display: "inline-flex", alignItems: "center", gap: "10px" }}>
-                <i className="fa-solid fa-circle-info" style={{ color: "#0284C7" }}></i>
-                About Us
-              </span>
-              <i className="fa-solid fa-chevron-right" style={{ fontSize: "0.75rem", opacity: 0.4 }}></i>
-            </Link>
-
-            {/* Products Accordion */}
-            <div className="mobile-accordion">
-              <div
-                className={`mobile-accordion-header ${isProductsActive ? "mobile-active" : ""}`}
-                onClick={() => setMobileProductsOpen(!mobileProductsOpen)}
+            {navItems.map((item) => (
+              <Link
+                key={item.href}
+                href={item.href}
+                onClick={() => setMobileMenuOpen(false)}
+                className={`mobile-nav-pill ${item.isActive ? "active" : ""}`}
               >
                 <span style={{ display: "inline-flex", alignItems: "center", gap: "10px" }}>
-                  <i className="fa-solid fa-boxes-stacked" style={{ color: "#2563EB" }}></i>
-                  Products
+                  <i
+                    className={item.icon}
+                    style={{ color: item.isActive ? "#FFFFFF" : "#2563EB", width: "18px", textAlign: "center" }}
+                  ></i>
+                  {item.label}
                 </span>
                 <i
-                  className={`fa-solid ${mobileProductsOpen ? "fa-chevron-up" : "fa-chevron-down"}`}
-                  style={{ fontSize: "0.8rem", opacity: 0.6 }}
+                  className="fa-solid fa-chevron-right"
+                  style={{ fontSize: "0.75rem", opacity: item.isActive ? 0.9 : 0.4 }}
                 ></i>
-              </div>
-
-              {mobileProductsOpen && (
-                <div className="mobile-accordion-body">
-                  {productSubItems.map((sub) => {
-                    const isActive = pathname === sub.href;
-                    return (
-                      <Link
-                        key={sub.href}
-                        href={sub.href}
-                        onClick={() => setMobileMenuOpen(false)}
-                        className={`mobile-sub-link ${isActive ? "active-sub" : ""}`}
-                      >
-                        <i className={sub.icon} style={{ color: sub.iconColor, width: "18px" }}></i>
-                        <div>
-                          <div style={{ fontWeight: 650, fontSize: "0.92rem", color: isActive ? "#1D4ED8" : "#1E293B" }}>
-                            {sub.label}
-                          </div>
-                          <div style={{ fontSize: "0.76rem", color: "#64748B" }}>{sub.desc}</div>
-                        </div>
-                      </Link>
-                    );
-                  })}
-                </div>
-              )}
-            </div>
-
-            {/* Gallery */}
-            <Link
-              href="/gallery"
-              onClick={() => setMobileMenuOpen(false)}
-              className={`mobile-nav-link ${pathname === "/gallery" ? "mobile-active" : ""}`}
-            >
-              <span style={{ display: "inline-flex", alignItems: "center", gap: "10px" }}>
-                <i className="fa-solid fa-images" style={{ color: "#7C3AED" }}></i>
-                Gallery
-              </span>
-              <i className="fa-solid fa-chevron-right" style={{ fontSize: "0.75rem", opacity: 0.4 }}></i>
-            </Link>
-
-            {/* Contact Us Accordion */}
-            <div className="mobile-accordion">
-              <div
-                className={`mobile-accordion-header ${isContactActive ? "mobile-active" : ""}`}
-                onClick={() => setMobileContactOpen(!mobileContactOpen)}
-              >
-                <span style={{ display: "inline-flex", alignItems: "center", gap: "10px" }}>
-                  <i className="fa-solid fa-envelope" style={{ color: "#059669" }}></i>
-                  Contact Us
-                </span>
-                <i
-                  className={`fa-solid ${mobileContactOpen ? "fa-chevron-up" : "fa-chevron-down"}`}
-                  style={{ fontSize: "0.8rem", opacity: 0.6 }}
-                ></i>
-              </div>
-
-              {mobileContactOpen && (
-                <div className="mobile-accordion-body">
-                  {contactSubItems.map((sub) => {
-                    const isActive = sub.href === "/contact" ? pathname === "/contact" : pathname === "/branches";
-                    return (
-                      <Link
-                        key={sub.label}
-                        href={sub.href}
-                        onClick={() => setMobileMenuOpen(false)}
-                        className={`mobile-sub-link ${isActive ? "active-sub" : ""}`}
-                      >
-                        <i className={sub.icon} style={{ color: sub.iconColor, width: "18px" }}></i>
-                        <div>
-                          <div style={{ fontWeight: 650, fontSize: "0.92rem", color: isActive ? "#1D4ED8" : "#1E293B" }}>
-                            {sub.label}
-                          </div>
-                          <div style={{ fontSize: "0.76rem", color: "#64748B" }}>{sub.desc}</div>
-                        </div>
-                      </Link>
-                    );
-                  })}
-                </div>
-              )}
-            </div>
+              </Link>
+            ))}
 
             <div
               style={{
@@ -598,204 +355,6 @@ export default function Header({ onOpenEnquiry }) {
         }
         .marquee-track:hover {
           animation-play-state: paused;
-        }
-        .nav-link-item {
-          font-size: clamp(0.85rem, 0.95vw, 0.98rem);
-          font-weight: 600;
-          color: #334155;
-          padding: 8px 12px;
-          border-radius: 10px;
-          white-space: nowrap;
-          position: relative;
-          display: inline-flex;
-          align-items: center;
-          gap: 6px;
-          transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
-          text-decoration: none;
-          cursor: pointer;
-        }
-        .nav-link-item.active {
-          font-weight: 750;
-          color: #1D4ED8;
-          background: rgba(29, 78, 216, 0.08);
-        }
-        .nav-link-item:hover {
-          color: #1D4ED8 !important;
-          background: rgba(29, 78, 216, 0.05) !important;
-        }
-        .active-indicator {
-          position: absolute;
-          bottom: 2px;
-          left: 12px;
-          right: 12px;
-          height: 2.5px;
-          background: linear-gradient(90deg, #1D4ED8, #3B82F6);
-          border-radius: 2px;
-        }
-        .nav-dropdown {
-          position: relative;
-          display: inline-flex;
-          align-items: center;
-        }
-        .nav-chevron {
-          font-size: 0.68rem;
-          opacity: 0.6;
-          transition: transform 0.2s ease;
-        }
-        .nav-dropdown:hover .nav-chevron {
-          transform: rotate(180deg);
-          opacity: 1;
-        }
-        .nav-dropdown-menu-wrapper {
-          position: absolute;
-          top: 100%;
-          left: 0;
-          padding-top: 10px;
-          min-width: 320px;
-          z-index: 1050;
-          opacity: 0;
-          visibility: hidden;
-          transform: translateY(-8px);
-          transition: all 0.22s cubic-bezier(0.4, 0, 0.2, 1);
-          pointer-events: none;
-        }
-        .nav-dropdown:hover .nav-dropdown-menu-wrapper,
-        .nav-dropdown:focus-within .nav-dropdown-menu-wrapper {
-          opacity: 1;
-          visibility: visible;
-          transform: translateY(0);
-          pointer-events: auto;
-        }
-        .nav-dropdown-menu {
-          background: #FFFFFF;
-          border: 1px solid rgba(226, 232, 240, 0.95);
-          border-radius: 14px;
-          box-shadow: 0 16px 36px -6px rgba(15, 23, 42, 0.14), 0 6px 14px -4px rgba(15, 23, 42, 0.06);
-          padding: 8px;
-          display: flex;
-          flex-direction: column;
-          gap: 4px;
-        }
-        .nav-sub-item {
-          display: flex;
-          align-items: center;
-          gap: 12px;
-          padding: 10px 12px;
-          border-radius: 10px;
-          text-decoration: none;
-          transition: all 0.18s ease;
-        }
-        .nav-sub-item:hover {
-          background: rgba(29, 78, 216, 0.06);
-          transform: translateX(3px);
-        }
-        .nav-sub-item.sub-active {
-          background: rgba(29, 78, 216, 0.08);
-        }
-        .nav-sub-icon {
-          width: 36px;
-          height: 36px;
-          border-radius: 8px;
-          display: flex;
-          align-items: center;
-          justify-content: center;
-          font-size: 0.95rem;
-          flex-shrink: 0;
-        }
-        .nav-sub-label {
-          font-weight: 700;
-          font-size: 0.88rem;
-          color: #0F172A;
-          line-height: 1.25;
-        }
-        .nav-sub-desc {
-          font-size: 0.74rem;
-          color: #64748B;
-          line-height: 1.3;
-          margin-top: 2px;
-        }
-        .mobile-nav-link {
-          font-size: 1rem;
-          font-weight: 600;
-          color: var(--gray-800);
-          padding: 11px 14px;
-          border-radius: 10px;
-          display: flex;
-          align-items: center;
-          justify-content: space-between;
-          text-decoration: none;
-          transition: all 0.2s ease;
-        }
-        .mobile-nav-link:hover,
-        .mobile-nav-link.mobile-active {
-          color: #1D4ED8;
-          background: rgba(29, 78, 216, 0.08);
-          font-weight: 750;
-        }
-        .mobile-accordion {
-          border-radius: 10px;
-          overflow: hidden;
-        }
-        .mobile-accordion-header {
-          display: flex;
-          align-items: center;
-          justify-content: space-between;
-          padding: 11px 14px;
-          border-radius: 10px;
-          font-size: 1rem;
-          font-weight: 600;
-          color: var(--gray-800);
-          cursor: pointer;
-          transition: all 0.2s ease;
-        }
-        .mobile-accordion-header.mobile-active {
-          color: #1D4ED8;
-          font-weight: 750;
-          background: rgba(29, 78, 216, 0.06);
-        }
-        .mobile-accordion-body {
-          display: flex;
-          flex-direction: column;
-          gap: 6px;
-          padding: 6px 6px 6px 14px;
-          background: rgba(248, 250, 252, 0.7);
-          border-radius: 10px;
-          margin-top: 4px;
-        }
-        .mobile-sub-link {
-          display: flex;
-          align-items: center;
-          gap: 12px;
-          padding: 9px 12px;
-          border-radius: 8px;
-          text-decoration: none;
-          transition: background 0.18s ease;
-        }
-        .mobile-sub-link:hover,
-        .mobile-sub-link.active-sub {
-          background: rgba(29, 78, 216, 0.08);
-        }
-        .header-enquiry-btn:hover {
-          transform: translateY(-1px);
-          box-shadow: 0 6px 18px rgba(29, 78, 216, 0.35) !important;
-        }
-        @media (max-width: 1080px) {
-          .desktop-nav {
-            display: none !important;
-          }
-        }
-        @media (min-width: 1081px) {
-          .mobile-toggle-btn {
-            display: none !important;
-          }
-        }
-        @media (max-width: 520px) {
-          .enquiry-btn-text {
-            display: none;
-          }
-          .header-enquiry-btn {
-            padding: 8px 12px !important;
-          }
         }
       `}</style>
     </>

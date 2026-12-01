@@ -370,7 +370,10 @@ export default function Footer({ onOpenEnquiry }) {
             <Link href="/products" style={{ color: "#94A3B8", textDecoration: "none" }} className="footer-link-hover">
               Products
             </Link>
-            <Link href="/solar" style={{ color: "#94A3B8", textDecoration: "none" }} className="footer-link-hover">
+            <Link href="/products#brands" style={{ color: "#94A3B8", textDecoration: "none" }} className="footer-link-hover">
+              Brands
+            </Link>
+            <Link href="/products#solar" style={{ color: "#94A3B8", textDecoration: "none" }} className="footer-link-hover">
               Solar Subsidy
             </Link>
             <Link href="/contact#branches" style={{ color: "#94A3B8", textDecoration: "none" }} className="footer-link-hover">

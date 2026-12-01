@@ -999,5 +999,118 @@ h1, h2, h3, h4, h5, h6 {
   }
 }
 
+/* ==================== HEADER PILL NAVIGATION ==================== */
+.desktop-nav {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: nowrap;
+}
+
+.nav-pill-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  padding: 9px 18px;
+  border-radius: 9999px;
+  font-size: clamp(0.86rem, 0.94vw, 0.96rem);
+  font-weight: 600;
+  color: #334155;
+  background-color: transparent;
+  white-space: nowrap;
+  text-decoration: none;
+  cursor: pointer;
+  border: 1px solid transparent;
+  transition: all 0.22s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.nav-pill-link:hover {
+  color: var(--primary);
+  background-color: var(--primary-bg);
+  border-color: rgba(29, 78, 216, 0.16);
+  box-shadow: 0 2px 8px rgba(29, 78, 216, 0.1);
+  transform: translateY(-1px);
+}
+
+.nav-pill-link:active {
+  transform: scale(0.96);
+  background-color: rgba(29, 78, 216, 0.16);
+  color: var(--primary-dark);
+}
+
+.nav-pill-link.active,
+.nav-pill-link.active:hover {
+  background: linear-gradient(135deg, #1D4ED8 0%, #2563EB 100%);
+  color: #FFFFFF;
+  font-weight: 700;
+  border-color: transparent;
+  box-shadow: 0 4px 14px rgba(29, 78, 216, 0.3);
+  transform: translateY(0);
+}
+
+.mobile-nav-pill {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 18px;
+  border-radius: 9999px;
+  font-size: 1rem;
+  font-weight: 600;
+  color: #1E293B;
+  background-color: transparent;
+  text-decoration: none;
+  border: 1px solid transparent;
+  transition: all 0.2s ease;
+}
+
+.mobile-nav-pill:hover {
+  background-color: var(--primary-bg);
+  color: var(--primary);
+  border-color: rgba(29, 78, 216, 0.15);
+}
+
+.mobile-nav-pill:active {
+  transform: scale(0.98);
+}
+
+.mobile-nav-pill.active {
+  background: linear-gradient(135deg, #1D4ED8 0%, #2563EB 100%);
+  color: #FFFFFF;
+  font-weight: 700;
+  box-shadow: 0 4px 12px rgba(29, 78, 216, 0.25);
+}
+
+.header-enquiry-btn:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 6px 18px rgba(29, 78, 216, 0.38) !important;
+}
+
+.header-enquiry-btn:active {
+  transform: scale(0.97);
+}
+
+@media (max-width: 1024px) {
+  .desktop-nav {
+    display: none !important;
+  }
+}
+
+@media (min-width: 1025px) {
+  .mobile-toggle-btn {
+    display: none !important;
+  }
+}
+
+@media (max-width: 520px) {
+  .enquiry-btn-text {
+    display: none;
+  }
+  .header-enquiry-btn {
+    padding: 8px 12px !important;
+  }
+}
+
+
 
 

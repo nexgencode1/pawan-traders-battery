@@ -81,66 +81,76 @@ export default function ContactPage() {
           <h1 style={{ fontSize: "2.6rem", fontWeight: 800, marginBottom: "12px", color: "#FFFFFF" }}>
             Contact Pawan Traders
           </h1>
-          <p style={{ fontSize: "1.05rem", maxWidth: "680px", margin: "0 auto", color: "#E2E8F0" }}>
+          <p style={{ fontSize: "1.05rem", maxWidth: "680px", margin: "0 auto 22px", color: "#E2E8F0" }}>
             We are available 7 days a week for battery emergency delivery, solar site surveys, and wholesale inquiries.
           </p>
+          <div style={{ display: "flex", justifyContent: "center", gap: "10px", flexWrap: "wrap" }}>
+            <a
+              href="#enquiry-form"
+              style={{
+                display: "inline-flex",
+                alignItems: "center",
+                gap: "8px",
+                padding: "9px 18px",
+                borderRadius: "999px",
+                background: "#FFFFFF",
+                color: "#1D4ED8",
+                fontWeight: 700,
+                fontSize: "0.88rem",
+                boxShadow: "0 4px 12px rgba(0,0,0,0.12)",
+              }}
+            >
+              <i className="fa-solid fa-paper-plane"></i> Quick Enquiry Form
+            </a>
+            <a
+              href="#branches"
+              style={{
+                display: "inline-flex",
+                alignItems: "center",
+                gap: "8px",
+                padding: "9px 18px",
+                borderRadius: "999px",
+                background: "rgba(255, 255, 255, 0.14)",
+                border: "1px solid rgba(255, 255, 255, 0.28)",
+                color: "#FFFFFF",
+                fontWeight: 700,
+                fontSize: "0.88rem",
+              }}
+            >
+              <i className="fa-solid fa-map-location-dot"></i> Our Branches &amp; Map
+            </a>
+          </div>
         </div>
       </section>
 
-      <section className="section-padding">
+      <section id="enquiry-form" className="section-padding">
         <div className="container">
           <div style={{
             display: "grid",
-            gridTemplateColumns: "repeat(auto-fit, minmax(320px, 1fr))",
-            gap: "40px",
-            marginBottom: "50px"
+            gridTemplateColumns: "repeat(auto-fit, minmax(280px, 1fr))",
+            gap: "32px",
+            marginBottom: "20px"
           }}>
-            {/* Direct Directory */}
-            <div style={{ background: "#FFFFFF", borderRadius: "var(--radius-xl)", border: "1px solid var(--gray-200)", padding: "36px", boxShadow: "var(--shadow-sm)" }}>
-              <span className="section-badge"><i className="fa-solid fa-phone"></i> Contact Directory</span>
-              <h3 style={{ fontSize: "1.6rem", fontWeight: 800, marginBottom: "20px" }}>Get in Touch Directly</h3>
-
-              <div style={{ display: "flex", flexDirection: "column", gap: "20px" }}>
-                <div>
-                  <strong style={{ color: "#64748B", fontSize: "0.85rem", textTransform: "uppercase" }}>Calling Helpline</strong>
-                  <div style={{ fontSize: "1.3rem", fontWeight: 800, color: "var(--primary)" }}>
-                    <a href={`tel:+91${settings.callingNumber}`}>+91 {settings.callingNumber}</a>
-                  </div>
-                  <small style={{ color: "#64748B" }}>Director: {settings.director}</small>
+            {/* Online Form (Primary Top Focus) */}
+            <div style={{ background: "#FFFFFF", borderRadius: "var(--radius-xl)", border: "1px solid var(--gray-200)", padding: "clamp(22px, 3vw, 36px)", boxShadow: "var(--shadow-sm)" }}>
+              <span className="section-badge solar"><i className="fa-solid fa-paper-plane"></i> Quick Enquiry</span>
+              <h3 style={{ fontSize: "1.5rem", fontWeight: 800, marginBottom: "20px" }}>Send Us a Message</h3>
+              {successMessage && (
+                <div style={{
+                  background: "#ECFDF5",
+                  color: "#065F46",
+                  border: "1px solid #A7F3D0",
+                  borderRadius: "10px",
+                  padding: "12px 14px",
+                  fontSize: "0.88rem",
+                  fontWeight: 600,
+                  marginBottom: "16px"
+                }}>
+                  <i className="fa-solid fa-circle-check"></i> {successMessage}
                 </div>
-
-                <div>
-                  <strong style={{ color: "#64748B", fontSize: "0.85rem", textTransform: "uppercase" }}>Manager Direct Contact</strong>
-                  <div style={{ fontSize: "1.3rem", fontWeight: 800, color: "var(--solar-hover)" }}>
-                    <a href={`tel:+91${settings.managerContact}`}>+91 {settings.managerContact}</a>
-                  </div>
-                  <small style={{ color: "#64748B" }}>Manager: {settings.manager}</small>
-                </div>
-
-                <div>
-                  <strong style={{ color: "#64748B", fontSize: "0.85rem", textTransform: "uppercase" }}>WhatsApp Support</strong>
-                  <div style={{ fontSize: "1.3rem", fontWeight: 800, color: "#059669" }}>
-                    <a href={`https://wa.me/91${settings.whatsAppNumber}`} target="_blank" rel="noopener noreferrer">
-                      +91 {settings.whatsAppNumber}
-                    </a>
-                  </div>
-                  <small style={{ color: "#64748B" }}>Instant Quote &amp; Battery Advice</small>
-                </div>
-
-                <div>
-                  <strong style={{ color: "#64748B", fontSize: "0.85rem", textTransform: "uppercase" }}>Official Email</strong>
-                  <div style={{ fontSize: "1rem", fontWeight: 700, color: "var(--gray-900)" }}>
-                    {settings.email}
-                  </div>
-                </div>
-              </div>
-            </div>
-
-            {/* Online Form */}
-            <div style={{ background: "#FFFFFF", borderRadius: "var(--radius-xl)", border: "1px solid var(--gray-200)", padding: "36px", boxShadow: "var(--shadow-sm)" }}>
-              <h3 style={{ fontSize: "1.4rem", fontWeight: 800, marginBottom: "20px" }}>Send Us a Message</h3>
+              )}
               <form onSubmit={handleSubmit}>
-                <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "16px", marginBottom: "14px" }}>
+                <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(200px, 1fr))", gap: "16px", marginBottom: "14px" }}>
                   <div className="form-group">
                     <label>Your Name *</label>
                     <input
@@ -166,7 +176,7 @@ export default function ContactPage() {
                   </div>
                 </div>
 
-                <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "16px", marginBottom: "14px" }}>
+                <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(200px, 1fr))", gap: "16px", marginBottom: "14px" }}>
                   <div className="form-group">
                     <label>Category</label>
                     <select
@@ -208,17 +218,58 @@ export default function ContactPage() {
                   <label>Message / Old Battery Scrap Details</label>
                   <textarea
                     className="form-control"
-                    style={{ height: "80px", resize: "none" }}
+                    style={{ height: "84px", resize: "none" }}
                     placeholder="Tell us if you need old battery exchange, same-day delivery, or solar survey..."
                     value={formData.message}
                     onChange={(e) => setFormData({ ...formData, message: e.target.value })}
                   ></textarea>
                 </div>
 
-                <button type="submit" className="btn btn-primary" style={{ width: "100%", height: "50px" }}>
-                  <i className="fa-solid fa-paper-plane"></i> {submitted ? "Opening WhatsApp..." : "Send Message on WhatsApp"}
+                <button type="submit" disabled={submitting} className="btn btn-primary" style={{ width: "100%", height: "50px" }}>
+                  <i className="fa-solid fa-paper-plane"></i> {submitted ? "Opening WhatsApp..." : submitting ? "Submitting..." : "Send Message on WhatsApp"}
                 </button>
               </form>
+            </div>
+
+            {/* Direct Directory */}
+            <div style={{ background: "#FFFFFF", borderRadius: "var(--radius-xl)", border: "1px solid var(--gray-200)", padding: "clamp(22px, 3vw, 36px)", boxShadow: "var(--shadow-sm)" }}>
+              <span className="section-badge"><i className="fa-solid fa-phone"></i> Contact Directory</span>
+              <h3 style={{ fontSize: "1.5rem", fontWeight: 800, marginBottom: "20px" }}>Get in Touch Directly</h3>
+
+              <div style={{ display: "flex", flexDirection: "column", gap: "20px" }}>
+                <div style={{ padding: "14px 16px", borderRadius: "12px", background: "#F8FAFC", border: "1px solid var(--gray-200)" }}>
+                  <strong style={{ color: "#64748B", fontSize: "0.78rem", textTransform: "uppercase" }}>Calling Helpline</strong>
+                  <div style={{ fontSize: "1.25rem", fontWeight: 800, color: "var(--primary)", marginTop: "2px" }}>
+                    <a href={`tel:+91${settings.callingNumber}`}>+91 {settings.callingNumber}</a>
+                  </div>
+                  <small style={{ color: "#64748B" }}>Director: {settings.director}</small>
+                </div>
+
+                <div style={{ padding: "14px 16px", borderRadius: "12px", background: "#FFFBEB", border: "1px solid #FDE68A" }}>
+                  <strong style={{ color: "#92400E", fontSize: "0.78rem", textTransform: "uppercase" }}>Manager Direct Contact</strong>
+                  <div style={{ fontSize: "1.25rem", fontWeight: 800, color: "var(--solar-hover)", marginTop: "2px" }}>
+                    <a href={`tel:+91${settings.managerContact}`}>+91 {settings.managerContact}</a>
+                  </div>
+                  <small style={{ color: "#78350F" }}>Manager: {settings.manager}</small>
+                </div>
+
+                <div style={{ padding: "14px 16px", borderRadius: "12px", background: "#ECFDF5", border: "1px solid #A7F3D0" }}>
+                  <strong style={{ color: "#065F46", fontSize: "0.78rem", textTransform: "uppercase" }}>WhatsApp Support</strong>
+                  <div style={{ fontSize: "1.25rem", fontWeight: 800, color: "#059669", marginTop: "2px" }}>
+                    <a href={`https://wa.me/91${settings.whatsAppNumber}`} target="_blank" rel="noopener noreferrer">
+                      +91 {settings.whatsAppNumber}
+                    </a>
+                  </div>
+                  <small style={{ color: "#047857" }}>Instant Quote &amp; Battery Advice</small>
+                </div>
+
+                <div style={{ padding: "14px 16px", borderRadius: "12px", background: "#F8FAFC", border: "1px solid var(--gray-200)" }}>
+                  <strong style={{ color: "#64748B", fontSize: "0.78rem", textTransform: "uppercase" }}>Official Email</strong>
+                  <div style={{ fontSize: "0.98rem", fontWeight: 700, color: "var(--gray-900)", marginTop: "2px", wordBreak: "break-word" }}>
+                    <a href={`mailto:${settings.email}`}>{settings.email}</a>
+                  </div>
+                </div>
+              </div>
             </div>
           </div>
         </div>
@@ -239,7 +290,7 @@ export default function ContactPage() {
             </p>
           </div>
 
-          <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(320px, 1fr))", gap: "30px" }}>
+          <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(280px, 1fr))", gap: "30px" }}>
             {branches.map((b) => (
               <div key={b.id} style={{
                 background: "#FFFFFF",
